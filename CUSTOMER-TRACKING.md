@@ -23,3 +23,11 @@ New installations: run `supabase-setup.sql`, then `customer-tracking.sql`. Updat
 ## Verification
 
 Local checks cover original commercial/CBM invoice calculations, payment totals per customer, name normalization, tracking validation, safe HTML rendering and customer-page field visibility. Transactional database tests verify owner isolation, default-disabled links, valid/invalid tokens, disabling and rotating links, invoice grouping, live status changes, older-client preservation, and denied anonymous table access. Test records are rolled back. Browser QA covers accounts, adding a customer, generating a link and portal rendering using isolated local fixtures. No test invoices were added to the live ledger.
+
+## Customer picker and reversible deletion
+
+The invoice form uses its own searchable customer picker with a visible Choose button, touch/click selection, arrow-key navigation and Enter/Escape support. It does not depend on browser datalist support. Typed new names remain supported.
+
+Select a customer in Customers & Accounts and choose Delete from list to archive the customer. This hides the name from active customer suggestions, disables the tracking link and invalidates its token. All invoices, payments and global account totals remain intact. Show deleted customers to restore a customer. Restoration keeps the previous link disabled; a fresh link must be enabled separately. Adding an already archived name through the Add Customer form restores the existing customer rather than duplicating it.
+
+Run `customer-archive.sql` once after `customer-tracking.sql` for this upgrade. It has already been applied to the YallaShip project. Owner-only RLS remains in force, and the server also prevents sharing archived customers. Transactional database tests verify archive/restore, retained invoices and invalidated links. Local browser tests verify clicking, searching, keyboard selection, hiding and restoring customer names.
