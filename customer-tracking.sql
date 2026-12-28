@@ -62,7 +62,7 @@ begin
   end if;
   t:=new.document->'tracking';
   if t is null then return new; end if;
-  if jsonb_typeof(t)<>'object' or coalesce(t->>'status','') not in ('ordered','production','ready','shipping','lebanon','delivered')
+  if jsonb_typeof(t)<>'object' or coalesce(t->>'status','') not in ('pending','ordered','production','ready','shipping','lebanon','delivered')
     or coalesce(t->>'method','') not in ('','sea','air')
     or length(coalesce(t->>'note',''))>2000 then
     raise exception 'Invalid order tracking details';

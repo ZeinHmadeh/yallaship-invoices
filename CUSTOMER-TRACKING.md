@@ -31,3 +31,9 @@ The invoice form uses its own searchable customer picker with a visible Choose b
 Select a customer in Customers & Accounts and choose Delete from list to archive the customer. This hides the name from active customer suggestions, disables the tracking link and invalidates its token. All invoices, payments and global account totals remain intact. Show deleted customers to restore a customer. Restoration keeps the previous link disabled; a fresh link must be enabled separately. Adding an already archived name through the Add Customer form restores the existing customer rather than duplicating it.
 
 Run `customer-archive.sql` once after `customer-tracking.sql` for this upgrade. It has already been applied to the YallaShip project. Owner-only RLS remains in force, and the server also prevents sharing archived customers. Transactional database tests verify archive/restore, retained invoices and invalidated links. Local browser tests verify clicking, searching, keyboard selection, hiding and restoring customer names.
+
+## Unconfirmed orders and status colors
+
+The status selector and customer portal include Unconfirmed (`pending`) before Confirmed. Saved invoices retain their current statuses. Status badges use red for Unconfirmed, light blue for Confirmed, yellow for Production, orange for Ready, blue for Shipping, purple for Arrived in Lebanon, and green for Delivered. Labels accompany all colors. Badges appear in the editor, saved-invoice list, customer accounts and tracking page; the invoice print layout remains monochrome. Run `order-status-pending.sql` once on existing databases. The migration has already been applied to YallaShip.
+
+The customer tracking page uses English labels, statuses, dates and messages in a left-to-right layout. The administration interface remains Arabic. Product descriptions and customer-visible notes retain the language entered by the administrator.
