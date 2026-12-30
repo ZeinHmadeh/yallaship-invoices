@@ -37,3 +37,11 @@ Run `customer-archive.sql` once after `customer-tracking.sql` for this upgrade. 
 The status selector and customer portal include Unconfirmed (`pending`) before Confirmed. Saved invoices retain their current statuses. Status badges use red for Unconfirmed, light blue for Confirmed, yellow for Production, orange for Ready, blue for Shipping, purple for Arrived in Lebanon, and green for Delivered. Labels accompany all colors. Badges appear in the editor, saved-invoice list, customer accounts and tracking page; the invoice print layout remains monochrome. Run `order-status-pending.sql` once on existing databases. The migration has already been applied to YallaShip.
 
 The customer tracking page uses English labels, statuses, dates and messages in a left-to-right layout. The administration interface remains Arabic. Product descriptions and customer-visible notes retain the language entered by the administrator.
+
+## Multiple CBM rates in one shipping invoice
+
+Shipping-only invoices support up to 100 shipping lines. Each line has its own cargo description, optional carton count and weight, CBM volume and price per CBM. Charges are rounded to cents per line and then added. Payments, outstanding balances and customer account totals use the combined total. The printed invoice lists every line separately.
+
+Existing single-shipment invoices open as one line without changing their amounts. The legacy `shipment` field is retained for compatibility; new invoices also store the complete `shipments` array. An older cached client is blocked from saving an existing multi-line shipping invoice without its lines, so users should refresh the application on every device after the upgrade.
+
+The customer tracking page shows all shipment descriptions, cartons, volumes and weights. Private rates remain excluded from the token-checked API response. Run `multiple-shipping-lines.sql` once after the existing setup migrations. It has already been applied to YallaShip. Verification covers mixed rates, per-line rounding, legacy amounts, validation of every line, partial/final payments, printed rows, account totals, safe portal projection and older-client protection. Test records are rolled back.
